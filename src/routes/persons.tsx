@@ -1,7 +1,7 @@
 import { back, C, ctx, newApp } from '../app';
 import { audit, deleteRow, getMulti, getRow, listRows, readForm, Row, saveRow, vocabNumbers } from '../db';
 import { ID } from '../model';
-import { Conf, Empty, EntityForm, FieldList, listsFor, PersonPicker, Tabs } from '../ui';
+import { Conf, dateRange, Empty, EntityForm, FieldList, listsFor, PersonPicker, Tabs } from '../ui';
 import { ConfirmDelete, denied, linkedDocs, mustEdit, notFound, page, resolvePerson, vocabFor, visiblePersons } from './common';
 
 export const persons = newApp();
@@ -98,7 +98,7 @@ persons.get('/:id/roles', async (c) => {
   const Ev = ({ id: eid, href }: { id: string; href?: string }) => { const e = emap.get(eid); return e ? <a href={href ?? `/events/${eid}`}>{e.event_title}</a> : <span class="muted">hidden event</span>; };
   return page(c, `${p.person_name}: roles`, (
     <><Head p={p} current={`/persons/${id}/roles`} />
-      <section class="card"><h2>As victim</h2>{asVictim.length === 0 ? <Empty>None.</Empty> : <ul>{asVictim.map((a) => <li>{vocab.label(a.type_of_act) || 'Act'} in <Ev id={a.event} href={`/events/${a.event}/acts/${a.act_record_number}`} /> {a.initial_date && `(${a.initial_date})`}</li>)}</ul>}</section>
+      <section class="card"><h2>As victim</h2>{asVictim.length === 0 ? <Empty>None.</Empty> : <ul>{asVictim.map((a) => <li>{vocab.label(a.type_of_act) || 'Act'} in <Ev id={a.event} href={`/events/${a.event}/acts/${a.act_record_number}`} /> {a.initial_date && `(${dateRange(a)})`}</li>)}</ul>}</section>
       <section class="card"><h2>As perpetrator</h2>{asPerp.length === 0 ? <Empty>None.</Empty> : <ul>{asPerp.map((i) => <li><Ev id={i.event} href={`/events/${i.event}/acts/${i.act}`} /> {i.degree_of_involvement && `(${vocab.label(i.degree_of_involvement)})`}</li>)}</ul>}</section>
       <section class="card"><h2>As source</h2>{asSource.length === 0 ? <Empty>None.</Empty> : <ul>{asSource.map((s) => <li><Ev id={s.event} href={`/events/${s.event}/sources`} /></li>)}</ul>}</section>
       <section class="card"><h2>As intervening party</h2>{asIntv.length === 0 ? <Empty>None.</Empty> : <ul>{asIntv.map((s) => <li><Ev id={s.event} href={`/events/${s.event}/interventions`} /> {s.date_of_intervention && `(${s.date_of_intervention})`}</li>)}</ul>}</section></>

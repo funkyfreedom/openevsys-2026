@@ -20,9 +20,10 @@ analysis.get('/', async (c) => {
   const byYear = await counts(c, `SELECT substr(a.initial_date,1,4) AS k, COUNT(*) AS n FROM act a WHERE ${va} AND a.initial_date IS NOT NULL GROUP BY k ORDER BY k`, vap);
   const bySex = await counts(c, `SELECT p.sex AS k, COUNT(DISTINCT p.person_record_number) AS n FROM act a JOIN person p ON p.person_record_number = a.victim WHERE ${va} AND ${vp} GROUP BY k ORDER BY n DESC`, [...vap, ...vpp]);
   const byGeo = await counts(c, `SELECT m.vocab AS k, COUNT(*) AS n FROM multi m JOIN event e ON e.event_record_number = m.record WHERE m.entity = 'event' AND m.field = 'geographical_term' AND ${ve} GROUP BY k ORDER BY n DESC LIMIT 15`, vep);
+  const byLocal = await counts(c, `SELECT m.vocab AS k, COUNT(*) AS n FROM multi m JOIN event e ON e.event_record_number = m.record WHERE m.entity = 'event' AND m.field = 'local_geographical_area' AND ${ve} GROUP BY k ORDER BY n DESC LIMIT 15`, vep);
   const byPerp = await counts(c, `SELECT m.vocab AS k, COUNT(*) AS n FROM multi m JOIN involvement i ON i.involvement_record_number = m.record WHERE m.entity = 'involvement' AND m.field = 'type_of_perpetrator' AND ${vi} GROUP BY k ORDER BY n DESC LIMIT 15`, vip);
   const vocab = vocabFor(c);
-  await vocab.load([...byType, ...bySex, ...byGeo, ...byPerp].map((r) => r.k));
+  await vocab.load([...byType, ...bySex, ...byGeo, ...byLocal, ...byPerp].map((r) => r.k));
   const lab = (rows: Row[]): [string, number][] => rows.map((r) => [vocab.label(r.k), r.n]);
   return page(c, 'Analysis', (
     <>
@@ -33,6 +34,7 @@ analysis.get('/', async (c) => {
         <Bars title="Acts by year (start date)" data={byYear.map((r) => [r.k, r.n])} />
         <Bars title="Victims by sex" data={lab(bySex)} />
         <Bars title="Events by place (geographical term)" data={lab(byGeo)} />
+        {byLocal.length > 0 && <Bars title="Events by local area" data={lab(byLocal)} />}
         <Bars title="Involvements by type of perpetrator" data={lab(byPerp)} />
       </div>
     </>

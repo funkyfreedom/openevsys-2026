@@ -56,6 +56,18 @@ export const Layout: FC<{ ctx: Ctx; title: string; children?: Child }> = ({ ctx,
   </html></>
 );
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** Show a date the way it is known: a year alone, a month and year, or an estimate. */
+export function fmtDate(d?: string | null, type?: string | null): string {
+  if (!d) return '';
+  if (type === '03000000000048') return d.slice(0, 4);
+  if (type === '02000000000048') return `${MONTHS[Number(d.slice(5, 7)) - 1] ?? ''} ${d.slice(0, 4)}`.trim();
+  if (type === '01000000000048') return `about ${d}`;
+  return d;
+}
+export const dateRange = (r: Record<string, any>) =>
+  [fmtDate(r.initial_date, r.initial_date_type), fmtDate(r.final_date, r.final_date_type)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' to ');
+
 export const Csrf: FC<{ ctx: Ctx }> = ({ ctx }) => <input type="hidden" name="_csrf" value={ctx.csrf} />;
 
 export const Tabs: FC<{ items: [string, string][]; current: string }> = ({ items, current }) => (
@@ -195,6 +207,8 @@ export const FieldList: FC<{ e: Entity; row: Row; multi: Record<string, string[]
       val = la != null && lo != null ? `${la}, ${lo}` : '';
     } else if (f.type === 'radio' || f.type === 'checkbox') {
       val = row[f.name] === 'y' ? 'Yes' : '';
+    } else if (f.type === 'date') {
+      val = fmtDate(row[f.name], row[`${f.name}_type`]);
     } else val = row[f.name] ?? '';
     if (val === '' || val == null) continue;
     (f.mgmt ? mg : items).push([f.label, f.type === 'textarea' ? <div class="pre">{val}</div> : val]);

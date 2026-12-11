@@ -1,7 +1,7 @@
 import { back, C, ctx, newApp } from '../app';
 import { audit, deleteRow, getMulti, getRow, isAdmin, listRows, readForm, Row, saveRow, visibleClause, vocabNumbers } from '../db';
 import { AD_TYPES, Entity, ID, TITLE } from '../model';
-import { Conf, Empty, EntityForm, FieldList, listsFor, PersonPicker, Tabs } from '../ui';
+import { Conf, dateRange, Empty, EntityForm, FieldList, listsFor, PersonPicker, Tabs } from '../ui';
 import { ConfirmDelete, denied, linkedDocs, mustEdit, notFound, page, resolvePerson, vocabFor, visiblePersons } from './common';
 
 export const events = newApp();
@@ -21,7 +21,7 @@ const EventHead = ({ c, ev, current }: { c: C; ev: Row; current: string }) => (
   <>
     <p class="crumbs"><a href="/events">Events</a> › {ev.event_record_number}</p>
     <h1>{ev.event_title || '(untitled event)'} <Conf row={ev} /></h1>
-    <p class="muted">{[ev.initial_date, ev.final_date].filter(Boolean).join(' to ')}</p>
+    <p class="muted">{dateRange(ev)}</p>
     <Tabs items={tabs(ev.event_record_number)} current={current} />
   </>
 );
@@ -51,7 +51,7 @@ events.get('/', async (c) => {
           <tbody>{rows.map((r) => (
             <tr>
               <td><a href={`/events/${r.event_record_number}`}>{r.event_title || '(untitled)'}</a> <Conf row={r} /><br /><small class="muted">{r.event_record_number}</small></td>
-              <td>{[r.initial_date, r.final_date].filter(Boolean).join(' to ')}</td>
+              <td>{dateRange(r)}</td>
               <td>{vocab.label(r.violation_status)}</td>
               <td class="num">{nActs.get(r.event_record_number) ?? 0}</td>
             </tr>
@@ -151,7 +151,7 @@ events.get('/:id/vp', async (c) => {
           <article class="card act">
             <h3><a href={`/events/${id}/acts/${a.act_record_number}`}>{vocab.label(a.type_of_act) || 'Act (type not set)'}</a> <Conf row={a} /></h3>
             <p><b>Victim:</b> {v ? <a href={`/persons/${v.person_record_number}`}>{v.person_name || v.person_record_number}</a> : <span class="muted">hidden or missing</span>}
-              {a.initial_date && <> · {a.initial_date}</>}</p>
+              {a.initial_date && <> · {dateRange(a)}</>}</p>
             {mine.length > 0 ? (
               <ul class="inv">{mine.map((i) => {
                 const p = pmap.get(i.perpetrator);
