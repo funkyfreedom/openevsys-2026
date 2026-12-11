@@ -1,4 +1,4 @@
-SRC = "Peulara Damèe: Nurturing Peace, summary of the Findings Report of the Aceh Truth and Reconciliation Commission (AJAR, KontraS Aceh, Impunity Watch)"
+SRC = "Peulara Damèe: Nurturing Peace, summary of the Findings Report of the Aceh Truth and Reconciliation Commission (Asia Justice and Rights with KontraS Aceh, LBH Aceh and PASKA, 2024)"
 F = [
  (1, "Who was responsible for the violations?",
   "The Commission found that Indonesian security forces were responsible for the overwhelming majority of the violations reported to it. It concluded that they committed systematic violations against civilians on a mass scale, meeting the threshold of crimes against humanity and war crimes.\n\nIt also found violations by members of the Free Aceh Movement (GAM), but judged them to be isolated incidents, not the policy of GAM's leadership.",
