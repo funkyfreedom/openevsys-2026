@@ -1,0 +1,23 @@
+{
+  "name": "openevsys-2026",
+  "version": "0.1.0",
+  "description": "OpenEvsys 2026: a modern, safer rebuild of the OpenEvsys human rights violations database (Events methodology).",
+  "scripts": {
+    "dev": "wrangler dev",
+    "check": "tsc -p .",
+    "generate": "node scripts/gen.mjs",
+    "migrate:local": "wrangler d1 migrations apply openevsys --local",
+    "deploy": "wrangler d1 migrations apply openevsys --remote && wrangler deploy",
+    "import": "node scripts/import-legacy.mjs"
+  },
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "hono": "^4.13.24"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
+  },
+  "private": true
+}
