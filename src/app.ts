@@ -21,4 +21,9 @@ export function ip(c: C): string {
 }
 
 export const ctx = (c: C): Ctx => ({ user: c.get('user'), csrf: c.get('csrf'), path: new URL(c.req.url).pathname, flash: flashOf(c) });
-export const back = (c: C, path: string, m = 'saved') => c.redirect(`${path}${path.includes('?') ? '&' : '?'}m=${m}`);
+/** Redirect within this site only: anything that is not a plain local path goes to the dashboard. */
+export const safePath = (path: string) => (/^\/(?![\/\\])[^\s]*$/.test(path) ? path : '/');
+export const back = (c: C, path: string, m = 'saved') => {
+  const p = safePath(path);
+  return c.redirect(`${p}${p.includes('?') ? '&' : '?'}m=${encodeURIComponent(m)}`);
+};

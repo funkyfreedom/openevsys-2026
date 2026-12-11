@@ -1,8 +1,22 @@
-import { columnsOf, Entity, fieldsOf, ID, newId } from './model';
+import { columnsOf, ENTITIES, Entity, fieldsOf, ID, newId } from './model';
 
 export type Env = { DB: D1Database; DOCS: R2Bucket; ASSETS: Fetcher; SETUP_TOKEN?: string };
 export type User = { username: string; full_name: string | null; role: 'admin' | 'editor' | 'viewer'; lang: string; totp_secret: string | null; must_change_pw: number };
 export type Row = Record<string, any>;
+
+/**
+ * Table and column names cannot be bound as SQL parameters, so the few that are
+ * written into query text come only from the data model, and are checked here.
+ * Values from users are always bound with ?.
+ */
+export function tbl(e: Entity): Entity {
+  if (!(ENTITIES as string[]).includes(e)) throw new Error('Unknown table');
+  return e;
+}
+export function col(e: Entity, name: string): string {
+  if (name !== ID[e] && !columnsOf(e).includes(name)) throw new Error('Unknown column');
+  return name;
+}
 
 export const isAdmin = (u: User) => u.role === 'admin';
 export const canEdit = (u: User) => u.role === 'admin' || u.role === 'editor';
@@ -24,12 +38,12 @@ export function visibleClause(u: User, e: Entity, alias: string = e): [string, u
 
 export async function getRow(env: Env, u: User, e: Entity, id: string): Promise<Row | null> {
   const [vis, vp] = visibleClause(u, e);
-  return env.DB.prepare(`SELECT * FROM ${e} WHERE ${ID[e]} = ? AND ${vis}`).bind(id, ...vp).first<Row>();
+  return env.DB.prepare(`SELECT * FROM ${tbl(e)} WHERE ${ID[e]} = ? AND ${vis}`).bind(id, ...vp).first<Row>();
 }
 
 export async function listRows(env: Env, u: User, e: Entity, where = '1=1', params: unknown[] = [], order = 'created_at DESC', limit = 500): Promise<Row[]> {
   const [vis, vp] = visibleClause(u, e);
-  const r = await env.DB.prepare(`SELECT * FROM ${e} WHERE (${where}) AND ${vis} ORDER BY ${order} LIMIT ${Math.min(limit, 5000)}`)
+  const r = await env.DB.prepare(`SELECT * FROM ${tbl(e)} WHERE (${where}) AND ${vis} ORDER BY ${order} LIMIT ${Math.min(limit, 5000)}`)
     .bind(...params, ...vp).all<Row>();
   return r.results;
 }
@@ -86,11 +100,11 @@ export async function saveRow(env: Env, u: User, e: Entity, id: string | null, v
     if (cols.has('date_of_entry')) data.date_of_entry = today;
     if (cols.has('entered_by')) data.entered_by = u.username;
     const keys = Object.keys(data);
-    stmts.push(env.DB.prepare(`INSERT INTO ${e} (${ID[e]}, created_by${keys.map((k) => ', ' + k).join('')}) VALUES (?, ?${keys.map(() => ', ?').join('')})`)
+    stmts.push(env.DB.prepare(`INSERT INTO ${tbl(e)} (${ID[e]}, created_by${keys.map((k) => ', ' + col(e, k)).join('')}) VALUES (?, ?${keys.map(() => ', ?').join('')})`)
       .bind(recId, u.username, ...keys.map((k) => data[k])));
   } else {
     const keys = Object.keys(data);
-    if (keys.length) stmts.push(env.DB.prepare(`UPDATE ${e} SET ${keys.map((k) => `${k} = ?`).join(', ')} WHERE ${ID[e]} = ?`).bind(...keys.map((k) => data[k]), recId));
+    if (keys.length) stmts.push(env.DB.prepare(`UPDATE ${tbl(e)} SET ${keys.map((k) => `${col(e, k)} = ?`).join(', ')} WHERE ${ID[e]} = ?`).bind(...keys.map((k) => data[k]), recId));
   }
   for (const [field, vals] of Object.entries(multi)) {
     stmts.push(env.DB.prepare('DELETE FROM multi WHERE entity = ? AND record = ? AND field = ?').bind(e, recId, field));
