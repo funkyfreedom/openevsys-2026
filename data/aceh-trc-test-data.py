@@ -1,9 +1,12 @@
-"""Turn the Aceh TRC testimonies (AJAR summary of the Findings Report, 2025) into OpenEvsys 2026 records.
+"""Turn the Aceh TRC testimonies (the 2024 summary of the Findings Report by Asia Justice and Rights
+with KontraS Aceh, LBH Aceh and PASKA) into OpenEvsys 2026 records.
 
-Writes aceh.sql: plain INSERT statements for the D1 database. Every fact comes from the report;
+    python3 data/aceh-trc-test-data.py
+
+Writes data/aceh.local.sql: plain INSERT statements for the D1 database. Every fact comes from the report;
 where the report gives only a year, the date is 1 January with the type "Unknown month and day".
 """
-import json, random, string
+import json, os, random, string
 
 random.seed(20261211)
 ALPH = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
@@ -143,13 +146,13 @@ PERP_TYPES = {'TNI': 'army', 'KOPASSUS': 'army', 'KOPASSUS_INDRAPURI': 'army', '
 
 # Sources
 person('KKR', 'Aceh Truth and Reconciliation Commission (KKR Aceh)', GROUPU, remarks='Collected 5,195 victim and witness statements in 2016-2021 using the event-based "who did what to whom" methodology; its database was built on OpenEvsys. Findings Report published December 2023.')
-person('AJAR', 'Asia Justice and Rights (AJAR), with KontraS Aceh and Impunity Watch', GROUPU, remarks='Published the English summary "Peulara Damee: Nurturing Peace" (2025) used for this test data.')
+person('AJAR', 'Asia Justice and Rights (AJAR), with KontraS Aceh, LBH Aceh and PASKA', GROUPU, remarks='Published the English summary "Peulara Damee: Nurturing Peace" (2024) used for this test data.')
 
 # ---------- events ----------
 EVENTS = {}
 DOC = nid('DOC')
 ins('document', dict(doc_id=DOC, title='Peulara Damèe: Nurturing Peace. Findings Report of the Aceh Truth and Reconciliation Commission (summary)',
-                     creator='Asia Justice and Rights, KontraS Aceh, Impunity Watch',
+                     creator='Asia Justice and Rights, KontraS Aceh, LBH Aceh, PASKA',
                      description='English summary of the Findings Report of the Aceh TRC, with 38 victim testimonies. Testimony numbers and victim codes follow the Commission\'s report.',
                      url='https://asia-ajar.org/justiceforpeace/wp-content/uploads/2025/02/New-Aceh-Peulara-Damee-TRC-IF-KontraS-Aceh_organized-1.pdf',
                      confidentiality='n', created_by=ME))
@@ -170,7 +173,7 @@ def event(key, title, when, desc, district, rights, conf='n', final=None, remark
     ins('information', dict(information_record_number=info, event=eid, source=PERSONS['KKR'], confidentiality='n',
                             source_connection_to_information=SRC_THIRD, date_of_source_material='2023-12-01',
                             reliability_of_information=LIKELY_RELIABLE,
-                            remarks='Findings Report of the Aceh TRC (published December 2023; exact day not recorded here), as summarised by AJAR, KontraS Aceh and Impunity Watch.', **common))
+                            remarks='Findings Report of the Aceh TRC (published December 2023; exact day not recorded here), as summarised by AJAR with KontraS Aceh, LBH Aceh and PASKA.', **common))
     multi('information', info, 'type_of_source_material', ['14052319160116'])
     if testifier:
         info2 = nid('IF')
@@ -566,6 +569,6 @@ ins('intervention', dict(intervention_record_number=iv, intervening_party=PERSON
                          **common))
 multi('intervention', iv, 'type_of_intervention', ['02010000000020', '02030000000020'])
 
-open('/home/claude/aceh/aceh.sql', 'w').write('\n'.join(SQL) + '\n')
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'aceh.local.sql'), 'w').write('\n'.join(SQL) + '\n')
 counts = {t: sum(1 for s in SQL if s.startswith(f'INSERT INTO {t} ')) for t in ['event', 'act', 'person', 'involvement', 'information', 'arrest', 'torture', 'chain_of_events']}
 print(counts, 'statements', len(SQL), 'bytes', sum(len(s) for s in SQL))

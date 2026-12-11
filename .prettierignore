@@ -1,0 +1,10 @@
+# Generated from the legacy data dictionary by scripts/gen.mjs: edit the generator, not these.
+src/*.gen.ts
+migrations/
+node_modules/
+site/public/
+public/
+*.local.*
+scripts/legacy-seed.json
+*.jsonc
+tests/shots/

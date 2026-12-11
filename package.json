@@ -8,7 +8,10 @@
     "generate": "node scripts/gen.mjs",
     "migrate:local": "wrangler d1 migrations apply openevsys --local",
     "deploy": "wrangler deploy",
-    "import": "node scripts/import-legacy.mjs"
+    "import": "node scripts/import-legacy.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "tests/run.sh"
   },
   "license": "AGPL-3.0-or-later",
   "dependencies": {
@@ -16,6 +19,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261209.1",
+    "prettier": "^3.10.2",
     "typescript": "^7.0.2",
     "wrangler": "^4.173.1"
   },

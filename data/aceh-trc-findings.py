@@ -1,3 +1,13 @@
+"""The 8 findings and 4 periods of the Aceh Truth and Reconciliation Commission, for the Findings page.
+
+    python3 data/aceh-trc-findings.py
+
+Writes data/findings.local.sql. Load it after the test data (aceh-trc-test-data.py), with
+    npx wrangler d1 execute openevsys --local --file data/findings.local.sql
+Every finding quotes the Commission's conclusion and names the chapter it comes from.
+"""
+import os
+
 SRC = "Peulara Damèe: Nurturing Peace, summary of the Findings Report of the Aceh Truth and Reconciliation Commission (Asia Justice and Rights with KontraS Aceh, LBH Aceh and PASKA, 2024)"
 F = [
  (1, "Who was responsible for the violations?",
@@ -53,5 +63,5 @@ for f in F:
     out.append("INSERT INTO findings (position, question, finding, source, reference, charts, updated_by) VALUES (%d,%s,%s,%s,%s,%s,'daniel');" % (f[0], q(f[1]), q(f[2]).replace("\n", "'||char(10)||'"), q(f[3]), q(f[4]), q(f[5])))
 for p in P:
     out.append("INSERT INTO periods (label, start_date, end_date, note) VALUES (%s,%s,%s,%s);" % tuple(map(q, p)))
-open("/home/claude/aceh/findings.sql", "w").write("\n".join(out) + "\n")
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "findings.local.sql"), "w").write("\n".join(out) + "\n")
 print(len(out))
