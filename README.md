@@ -34,15 +34,15 @@ You need a Cloudflare account (the free plan is enough to try it) and Node.js 20
 ```sh
 npm install
 npx wrangler login
-npx wrangler d1 create openevsys          # copy the database_id into wrangler.jsonc
-npx wrangler r2 bucket create openevsys-documents
+npx wrangler d1 create openevsys --jurisdiction eu      # copy the database_id into wrangler.jsonc
+npx wrangler r2 bucket create openevsys-documents --jurisdiction eu
 npx wrangler secret put SETUP_TOKEN        # any long random text, 16+ characters
-npm run deploy                             # creates the tables and publishes the app
+npm run deploy                             # publishes the app; it creates its tables on first start
 ```
 
 Open the address Wrangler prints. The first visit asks for the setup token and creates the first administrator. Then invite everyone else from **Admin**. New users get a temporary password and must choose their own at first sign-in.
 
-If you publish from GitHub with Cloudflare Workers Builds, set the deploy command to `npm run deploy` so database changes are applied before each release.
+If you publish from GitHub with Cloudflare Workers Builds, the default deploy command (`npx wrangler deploy`) is enough: the app creates its tables and loads the thesauri the first time it starts.
 
 Turn on two-step sign-in for every account under **Your account**.
 

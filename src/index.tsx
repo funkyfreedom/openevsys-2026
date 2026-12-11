@@ -10,12 +10,25 @@ import { analysis } from './routes/analysis';
 import { admin } from './routes/admin';
 import { account } from './routes/account';
 import { dashboard } from './routes/dashboard';
+import { SCHEMA, VOCAB } from './schema.gen';
 
 const COOKIE = '__Host-oe';
 const SESSION_HOURS = 12;
 const PUBLIC = new Set(['/login', '/login/2fa', '/setup', '/accessibility', '/about']);
 
 const app = newApp();
+
+// First start of a new installation: create the tables and load the thesauri.
+let schemaReady = false;
+async function ensureSchema(env: Env) {
+  if (schemaReady) return;
+  const has = await env.DB.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'audit_log'").first();
+  if (!has) await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s)));
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM vocab').first<{ n: number }>();
+  if (!n?.n) await env.DB.batch(VOCAB.map((s) => env.DB.prepare(s)));
+  schemaReady = true;
+}
+app.use('*', async (c, next) => { await ensureSchema(c.env); await next(); });
 
 // Security headers on every response.
 app.use('*', async (c, next) => {

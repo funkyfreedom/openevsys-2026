@@ -7,7 +7,7 @@
     "check": "tsc -p .",
     "generate": "node scripts/gen.mjs",
     "migrate:local": "wrangler d1 migrations apply openevsys --local",
-    "deploy": "wrangler d1 migrations apply openevsys --remote && wrangler deploy",
+    "deploy": "wrangler deploy",
     "import": "node scripts/import-legacy.mjs"
   },
   "license": "AGPL-3.0-or-later",
@@ -19,5 +19,6 @@
     "typescript": "^7.0.2",
     "wrangler": "^4.173.1"
   },
-  "private": true
+  "private": true,
+  "type": "module"
 }
