@@ -160,3 +160,60 @@ ul.docs li { margin: .3rem 0; }
   .bottomnav a[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 3px 0 var(--accent); }
   .card { padding: .9rem; }
 }
+
+/* findings */
+.lead { font-size: 1.05rem; max-width: 60rem; }
+.caveat { background: var(--accent-soft); border-color: #e8cfae; }
+.caveat p { margin: 0; }
+.toc ol { margin: 0; padding-left: 1.3rem; columns: 2; column-gap: 2rem; }
+.toc li { margin: .15rem 0; break-inside: avoid; }
+.finding { margin-top: 2rem; padding-top: .4rem; border-top: 2px solid var(--line); }
+.finding h2 { font-size: 1.35rem; margin-top: .6rem; }
+.label { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; font-weight: 700; color: var(--muted); margin: .2rem 0 .4rem; }
+.statement { border-left: 4px solid var(--ink); }
+.statement p:not(.label):not(.cite) { font-size: 1.02rem; }
+.cite { color: var(--muted); font-size: .88rem; margin-bottom: 0; }
+.reference { background: var(--soft); }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 1rem; }
+.charts > .chart { margin: 0; }
+.chart figcaption { font-weight: 700; color: var(--ink); margin-bottom: .6rem; }
+.chartnote { color: var(--muted); font-size: .86rem; margin: .7rem 0 0; }
+.chart h3.sub { font-size: .95rem; margin: 1rem 0 .4rem; color: var(--ink); }
+.lbars { width: 100%; border-collapse: collapse; }
+.lbars th { text-align: left; font-weight: normal; padding: .22rem .6rem .22rem 0; width: 48%; font-size: .92rem; vertical-align: middle; }
+.lbars td { display: flex; align-items: center; gap: .4rem; padding: .22rem 0; }
+.lbars.gaps td:nth-child(2) { display: table-cell; width: 6rem; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.lbars svg.bar { flex: 1; height: .8rem; }
+.lbars rect { fill: var(--accent); }
+.lbars rect.known { fill: var(--ok); }
+.lbars .n { min-width: 2.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.matrixwrap { margin: 0; }
+.matrix { border-collapse: collapse; width: 100%; font-size: .88rem; }
+.matrix th, .matrix td { border: 1px solid var(--line); padding: .35rem .45rem; }
+.matrix thead th { background: var(--soft); font-weight: 600; text-align: center; vertical-align: bottom; min-width: 4.5rem; }
+.matrix tbody th { text-align: left; font-weight: normal; min-width: 11rem; }
+.matrix td { text-align: center; font-variant-numeric: tabular-nums; }
+.matrix td a { display: block; text-decoration: none; color: inherit; font-weight: 600; }
+.matrix td.h1 { background: #fbf1e4; } .matrix td.h2 { background: #f4d9b6; } .matrix td.h3 { background: #e9b97f; }
+.matrix td.h4 { background: #cf8a45; color: #fff; } .matrix td.h5 { background: #9c5212; color: #fff; }
+.matrix tr.totals th, .matrix tr.totals td { background: var(--soft); font-weight: 700; }
+.timeline { width: 100%; height: auto; display: block; }
+.timeline .band.b0 { fill: #e9eef4; } .timeline .band.b1 { fill: #f3ece0; } .timeline .band.b2 { fill: #e6efe9; } .timeline .band.b3 { fill: #f1e6ec; }
+.timeline .bandlabel { font-size: 11px; fill: var(--ink-2); font-weight: 600; }
+.timeline .yb { fill: var(--accent); }
+.timeline a:hover .yb, .timeline a:focus .yb { fill: var(--ink); }
+.timeline .axis { stroke: var(--muted); stroke-width: 1; }
+.timeline .tick { font-size: 11px; fill: var(--muted); }
+.timeline .val { font-size: 10px; fill: var(--text); }
+.astable { margin: .6rem 0; font-size: .9rem; }
+.chains { list-style: none; padding: 0; margin: 0; }
+.chains > li { margin: 0 0 .8rem; }
+.chains ul { margin: .25rem 0 0; padding-left: 1.1rem; border-left: 2px solid var(--line); list-style: none; }
+.chains ul li { margin: .2rem 0 .2rem .4rem; font-size: .93rem; }
+.tag.first { margin: .2rem 0 0; }
+.tag { display: inline-block; margin-left: .4rem; font-size: .75rem; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; color: var(--muted); }
+fieldset.field { border: 0; padding: 0; margin: 0 0 1rem; }
+fieldset.field legend { font-weight: 600; margin-bottom: .3rem; }
+label.check { display: block; font-weight: normal; margin: .15rem 0; }
+@media (max-width: 700px) { .toc ol { columns: 1; } .matrix tbody th { min-width: 8rem; } }
+@media print { .charts { display: block; } .chart { break-inside: avoid; } }

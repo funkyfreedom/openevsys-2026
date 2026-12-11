@@ -7,8 +7,9 @@ export type Ctx = { user: User | null; csrf: string; path: string; flash?: strin
 
 const NAV: [string, string][] = [
   ['/', 'Dashboard'], ['/events', 'Events'], ['/persons', 'Persons'],
-  ['/documents', 'Documents'], ['/analysis', 'Analysis'],
+  ['/documents', 'Documents'], ['/findings', 'Findings'], ['/analysis', 'Analysis'],
 ];
+const QUICK = ['/', '/events', '/persons', '/findings', '/analysis'];
 
 export const Layout: FC<{ ctx: Ctx; title: string; children?: Child }> = ({ ctx, title, children }) => (
   <>{raw('<!DOCTYPE html>')}<html lang="en">
@@ -45,7 +46,7 @@ export const Layout: FC<{ ctx: Ctx; title: string; children?: Child }> = ({ ctx,
       </main>
       {ctx.user && (
         <nav class="bottomnav" aria-label="Quick">
-          {NAV.slice(0, 5).map(([href, label]) => <a href={href} aria-current={(href === '/' ? ctx.path === '/' : ctx.path.startsWith(href)) ? 'page' : undefined}>{label}</a>)}
+          {NAV.filter(([href]) => QUICK.includes(href)).map(([href, label]) => <a href={href} aria-current={(href === '/' ? ctx.path === '/' : ctx.path.startsWith(href)) ? 'page' : undefined}>{label}</a>)}
         </nav>
       )}
       <footer class="foot">

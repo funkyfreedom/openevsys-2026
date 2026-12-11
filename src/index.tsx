@@ -7,6 +7,7 @@ import { events } from './routes/events';
 import { persons } from './routes/persons';
 import { documents } from './routes/documents';
 import { analysis } from './routes/analysis';
+import { findings, FINDINGS_SCHEMA } from './routes/findings';
 import { admin } from './routes/admin';
 import { account } from './routes/account';
 import { dashboard } from './routes/dashboard';
@@ -26,6 +27,7 @@ async function ensureSchema(env: Env) {
   if (!has) await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s)));
   const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM vocab').first<{ n: number }>();
   if (!n?.n) await env.DB.batch(VOCAB.map((s) => env.DB.prepare(s)));
+  await env.DB.batch(FINDINGS_SCHEMA.map((s) => env.DB.prepare(s)));
   schemaReady = true;
 }
 app.use('*', async (c, next) => { await ensureSchema(c.env); await next(); });
@@ -259,6 +261,7 @@ app.route('/events', events);
 app.route('/persons', persons);
 app.route('/documents', documents);
 app.route('/analysis', analysis);
+app.route('/findings', findings);
 app.route('/admin', admin);
 app.route('/account', account);
 
