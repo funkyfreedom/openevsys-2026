@@ -11,5 +11,6 @@
   "r2_buckets": [
     { "binding": "DOCS", "bucket_name": "openevsys-documents", "jurisdiction": "eu" }
   ],
+  "preview_urls": false,
   "observability": { "enabled": true }
 }
