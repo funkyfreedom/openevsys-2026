@@ -1,0 +1,9 @@
+# OpenEvsys 2026
+
+> A safe rebuild of OpenEvsys, the Events-methodology database for documenting human rights violations (first released by HURIDOCS in 2009, retired in 2020). Runs on Cloudflare Workers with a SQLite database kept in the EU. The public demo holds 40 events and 85 acts from the findings of the Aceh Truth and Reconciliation Commission, with a Findings page that puts each conclusion next to charts of the cases. Demo sign-in: username demo, password openevsys-demo-2026. Code under the AGPL: https://github.com/funkyfreedom/openevsys-2026
+
+- [Home and demo](https://openevsys2026.thepowerofdocumentation.org/): what OpenEvsys 2026 is, the demo sign-in, the Aceh cases and the Findings page
+- [What we found](https://openevsys2026.thepowerofdocumentation.org/security/): security problems in the original code and what replaced each one
+- [The rebuild](https://openevsys2026.thepowerofdocumentation.org/rebuild/): what stayed, what's new, the importer and how it's built
+- [Why Cloudflare](https://openevsys2026.thepowerofdocumentation.org/why-cloudflare/): hosting choices, the extra sign-in gate, and the limits
+- [The Power of Documentation](https://thepowerofdocumentation.org/): the wider project

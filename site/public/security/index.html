@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security holes in the original OpenEvsys, and the fixes</title>
+<meta name="description" content="What a review of the original OpenEvsys code found (open file uploads, SQL injection, weak passwords) and how OpenEvsys 2026 handles each one.">
+<link rel="canonical" href="https://openevsys2026.thepowerofdocumentation.org/security/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenEvsys 2026">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://openevsys2026.thepowerofdocumentation.org/security/">
+<meta property="og:title" content="Security holes in the original OpenEvsys, and the fixes">
+<meta property="og:description" content="What a review of the original OpenEvsys code found (open file uploads, SQL injection, weak passwords) and how OpenEvsys 2026 handles each one.">
+<meta property="og:image" content="https://openevsys2026.thepowerofdocumentation.org/og.jpg">
+<meta property="og:image:secure_url" content="https://openevsys2026.thepowerofdocumentation.org/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenEvsys 2026: the human rights violations database, rebuilt safe. Demo with cases from the Aceh Truth and Reconciliation Commission.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Security holes in the original OpenEvsys, and the fixes">
+<meta name="twitter:description" content="What a review of the original OpenEvsys code found (open file uploads, SQL injection, weak passwords) and how OpenEvsys 2026 handles each one.">
+<meta name="twitter:image" content="https://openevsys2026.thepowerofdocumentation.org/og.jpg">
+<meta name="twitter:image:alt" content="OpenEvsys 2026, rebuilt safe">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1d2433">
+<link rel="stylesheet" href="/site.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://openevsys2026.thepowerofdocumentation.org/#site", "url": "https://openevsys2026.thepowerofdocumentation.org/", "name": "OpenEvsys 2026", "inLanguage": "en", "publisher": {"@type": "Person", "name": "Daniel D'Esposito", "sameAs": ["https://www.linkedin.com/in/ddesposito", "https://x.com/danieldesposito"]}, "isPartOf": {"@type": "WebSite", "name": "The Power of Documentation", "url": "https://thepowerofdocumentation.org/"}}, {"@type": "WebPage", "name": "What we found in the original OpenEvsys", "url": "https://openevsys2026.thepowerofdocumentation.org/security/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenEvsys 2026", "item": "https://openevsys2026.thepowerofdocumentation.org/"}, {"@type": "ListItem", "position": 2, "name": "What we found", "item": "https://openevsys2026.thepowerofdocumentation.org/security/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt=""><span>OpenEvsys <b>2026</b></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span><span class="vh">Menu</span></button>
+    <nav id="nav" aria-label="Main"><a href="/#demo">Try the demo</a><a href="/#aceh">Aceh cases</a><a href="/#findings">Findings</a><a href="/security/" aria-current="page">What we found</a><a href="/rebuild/">The rebuild</a><a href="/why-cloudflare/">Why Cloudflare</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Security review</p>
+    <h1>What we found in the original OpenEvsys</h1>
+    <p class="lede">Before rebuilding, we read through the last version of the original code that HURIDOCS published on GitHub. It was written for PHP 5 between 2008 and 2013, and some of what we found was serious.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="warn narrow"><p><strong>We describe the problems at a general level only.</strong> Some organisations may still run the original, so we've left out the file names and steps that would help someone attack them.</p></div>
+    <h2>The problems, and what replaced them</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Problem</th><th scope="col">What it meant</th><th scope="col">Severity</th><th scope="col">In OpenEvsys 2026</th></tr></thead>
+      <tbody><tr><th scope="row">Files could be uploaded and read without signing in</th><td>A component that came bundled with the system accepted uploads and handed out files to anyone who asked, signed in or not.</td><td><span class="tag high">Critical</span></td><td><span class="tag fixed">Fixed</span> Every request is checked against a signed-in session. Documents sit in private storage and only download for people allowed to see the record they belong to.</td></tr><tr><th scope="row">Database queries open to injection</th><td>Some pages built database queries by pasting in text straight from the web address or a form. A crafted request could read or change records.</td><td><span class="tag high">High</span></td><td><span class="tag fixed">Fixed</span> Every value from a user goes to the database as a separate parameter. Table and column names come only from the data model, and the code checks them.</td></tr><tr><th scope="row">Scripts hidden in saved text</th><td>Text saved in a record could carry a script that ran in the next reader's browser, with their access.</td><td><span class="tag high">High</span></td><td><span class="tag fixed">Fixed</span> Everything is escaped when it's shown, and a strict content security policy blocks any script the site didn't ship itself.</td></tr><tr><th scope="row">No protection against forged requests</th><td>Another website could make a signed-in user's browser submit changes without them knowing.</td><td><span class="tag high">High</span></td><td><span class="tag fixed">Fixed</span> Every form carries a secret token, and the server also checks that the request came from the site itself.</td></tr><tr><th scope="row">Weak password storage</th><td>Passwords were stored with old, fast hashes (MD5 and SHA-1). If the database ever leaked, most passwords could be cracked in hours.</td><td><span class="tag high">High</span></td><td><span class="tag fixed">Fixed</span> Passwords are stored with PBKDF2 (100,000 rounds, a unique salt each). Two-step sign-in with an authenticator app, and limits on wrong attempts.</td></tr><tr><th scope="row">An abandoned platform</th><td>It only runs on PHP 5, which stopped getting security updates at the end of 2018.</td><td><span class="tag high">High</span></td><td><span class="tag fixed">Fixed</span> There's no server of our own to patch. The app runs on Cloudflare Workers, which Cloudflare keeps up to date.</td></tr></tbody>
+    </table></div>
+    <p class="muted">Severity is our own rating, based on what an attacker could do without an account.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Checking the new code</h2>
+    <h3>An automated scan</h3>
+    <p>On 11 December 2026 we ran the new code through Aikido, an automated security scanner. It flagged 3 issues.</p>
+    <p>We fixed 1: a helper that sends people back to a page after saving now only accepts addresses on the site itself. We reviewed the other 2 and recorded why they can't be exploited. One is in an offline script that builds the test data and never runs in the app. The other is in the database helpers, which only accept table and column names from the data model. Aikido scans again every time the code changes.</p>
+    <h3>Automated tests</h3>
+    <p>More than 50 automated browser tests run against the app: sign-in and two-step sign-in, wrong passwords, roles and permissions, confidential records, forged requests, exports, and the Findings page's rules for confidential cases.</p>
+    <h3>What hasn't been done</h3>
+    <p>No independent security firm has reviewed the rebuild. If you plan to use it for real cases, have it reviewed first, and switch on the extra sign-in gate described on the <a href="/why-cloudflare/">Cloudflare page</a>.</p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>OpenEvsys 2026 was produced by Daniel D'Esposito as part of <a href="https://thepowerofdocumentation.org/">The Power of Documentation</a>, made with Claude. OpenEvsys was first released by HURIDOCS in 2009 under the AGPL, and the rebuild keeps that licence. Code: <a href="https://github.com/funkyfreedom/openevsys-2026">github.com/funkyfreedom/openevsys-2026</a>.</p>
+    <p>The test cases come from the findings of the Aceh Truth and Reconciliation Commission, as summarised in <a href="https://asia-ajar.org/resources/books-research/peulara-damee-a-plain-guide/">Peulara Damèe: A Plain Guide</a>. The report and its testimonies belong to the Commission and the people who gave them.</p>
+    <p><strong>Accessibility.</strong> We built this site to work with a keyboard, screen readers, phone screens and 200% zoom, with high-contrast text, and we aim for WCAG 2.2 AA. If anything gets in your way, <a href="https://thepowerofdocumentation.org/#contact">tell us</a> and we'll fix it.</p>
+  </div>
+</footer>
+<div class="sticky" role="region" aria-label="Try the demo">
+  <div class="wrap">
+    <p>Try OpenEvsys 2026 with the shared demo account.</p>
+    <div class="links"><a class="btn" href="https://openevsys-2026.nonprofitbuilder-org.workers.dev/login">Open the demo</a><a class="btn ghost" href="/#demo">Sign-in details</a></div>
+  </div>
+</div>
+<script src="/site.js?v=1" defer></script>
+</body>
+</html>

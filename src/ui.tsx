@@ -41,6 +41,7 @@ export const Layout: FC<{ ctx: Ctx; title: string; children?: Child }> = ({ ctx,
         )}
       </header>
       <main id="main">
+        {ctx.user?.username === 'demo' && <p class="demo">You are using the shared demo account. You can look at everything that is not confidential, but you cannot change anything.</p>}
         {ctx.flash && <p class="flash" role="status">{ctx.flash}</p>}
         {children}
       </main>

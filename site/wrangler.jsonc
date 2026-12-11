@@ -1,0 +1,7 @@
+{
+  // Static site for openevsys2026.thepowerofdocumentation.org (no build step).
+  "name": "openevsys2026-site",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+  "preview_urls": false
+}

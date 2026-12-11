@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why OpenEvsys 2026 runs on Cloudflare, and the limits</title>
+<meta name="description" content="Why we host OpenEvsys 2026 on Cloudflare: no server to patch, data kept in the EU, rewindable backups, low costs. Plus the optional extra sign-in gate.">
+<link rel="canonical" href="https://openevsys2026.thepowerofdocumentation.org/why-cloudflare/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenEvsys 2026">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://openevsys2026.thepowerofdocumentation.org/why-cloudflare/">
+<meta property="og:title" content="Why OpenEvsys 2026 runs on Cloudflare, and the limits">
+<meta property="og:description" content="Why we host OpenEvsys 2026 on Cloudflare: no server to patch, data kept in the EU, rewindable backups, low costs. Plus the optional extra sign-in gate.">
+<meta property="og:image" content="https://openevsys2026.thepowerofdocumentation.org/og.jpg">
+<meta property="og:image:secure_url" content="https://openevsys2026.thepowerofdocumentation.org/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenEvsys 2026: the human rights violations database, rebuilt safe. Demo with cases from the Aceh Truth and Reconciliation Commission.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why OpenEvsys 2026 runs on Cloudflare, and the limits">
+<meta name="twitter:description" content="Why we host OpenEvsys 2026 on Cloudflare: no server to patch, data kept in the EU, rewindable backups, low costs. Plus the optional extra sign-in gate.">
+<meta name="twitter:image" content="https://openevsys2026.thepowerofdocumentation.org/og.jpg">
+<meta name="twitter:image:alt" content="OpenEvsys 2026, rebuilt safe">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1d2433">
+<link rel="stylesheet" href="/site.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://openevsys2026.thepowerofdocumentation.org/#site", "url": "https://openevsys2026.thepowerofdocumentation.org/", "name": "OpenEvsys 2026", "inLanguage": "en", "publisher": {"@type": "Person", "name": "Daniel D'Esposito", "sameAs": ["https://www.linkedin.com/in/ddesposito", "https://x.com/danieldesposito"]}, "isPartOf": {"@type": "WebSite", "name": "The Power of Documentation", "url": "https://thepowerofdocumentation.org/"}}, {"@type": "WebPage", "name": "Why OpenEvsys 2026 runs on Cloudflare", "url": "https://openevsys2026.thepowerofdocumentation.org/why-cloudflare/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OpenEvsys 2026", "item": "https://openevsys2026.thepowerofdocumentation.org/"}, {"@type": "ListItem", "position": 2, "name": "Why Cloudflare", "item": "https://openevsys2026.thepowerofdocumentation.org/why-cloudflare/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt=""><span>OpenEvsys <b>2026</b></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span><span class="vh">Menu</span></button>
+    <nav id="nav" aria-label="Main"><a href="/#demo">Try the demo</a><a href="/#aceh">Aceh cases</a><a href="/#findings">Findings</a><a href="/security/">What we found</a><a href="/rebuild/">The rebuild</a><a href="/why-cloudflare/" aria-current="page">Why Cloudflare</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Hosting</p>
+    <h1>Why we put it on Cloudflare</h1>
+    <p class="lede">The original OpenEvsys aged badly because it needed a server that someone had to keep patched, year after year. So we picked a home with no server to look after.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card"><h3>No server to patch</h3><p>The app runs on Cloudflare Workers. There's no operating system, web server or PHP version for us to keep updated. Cloudflare does that.</p></div>
+      <div class="card"><h3>Protection in front</h3><p>Every page is served over HTTPS, and Cloudflare's network absorbs floods of traffic before they reach the app.</p></div>
+      <div class="card"><h3>Data stays in Europe</h3><p>We created the database and the document storage with Cloudflare's EU setting, so records and files are stored and processed in European data centres.</p></div>
+      <div class="card"><h3>Backups you can rewind</h3><p>The database can be restored to any minute of the last 30 days on a paid plan (7 on the free one). Useful when something gets deleted by mistake.</p></div>
+      <div class="card"><h3>Small running costs</h3><p>A documentation team's installation fits within Cloudflare's free or entry plans. You pay for what people actually use.</p></div>
+      <div class="card"><h3>Easy to leave</h3><p>The whole database exports as one SQLite file that opens anywhere. The code is open, so you can move it if you need to.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>What about logins?</h2>
+    <p>Sign-in is part of OpenEvsys 2026 itself: strong password storage, two-step sign-in, sessions that expire, limits on wrong attempts.</p>
+    <p>Cloudflare can add a second gate in front. With Cloudflare Access, people have to prove who they are (with their work email or another sign-in their organisation uses) before they even reach the OpenEvsys sign-in page. We'd switch that on for any installation that holds real cases. The demo leaves it off so you can try it.</p>
+    <h2>The limits, honestly</h2>
+    <p>Hosting on Cloudflare means trusting one company with your data, and that company has to follow the law where it operates. Some groups documenting violations by powerful actors will prefer a server they control. For them, the open code and the SQLite export mean the data can move.</p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>OpenEvsys 2026 was produced by Daniel D'Esposito as part of <a href="https://thepowerofdocumentation.org/">The Power of Documentation</a>, made with Claude. OpenEvsys was first released by HURIDOCS in 2009 under the AGPL, and the rebuild keeps that licence. Code: <a href="https://github.com/funkyfreedom/openevsys-2026">github.com/funkyfreedom/openevsys-2026</a>.</p>
+    <p>The test cases come from the findings of the Aceh Truth and Reconciliation Commission, as summarised in <a href="https://asia-ajar.org/resources/books-research/peulara-damee-a-plain-guide/">Peulara Damèe: A Plain Guide</a>. The report and its testimonies belong to the Commission and the people who gave them.</p>
+    <p><strong>Accessibility.</strong> We built this site to work with a keyboard, screen readers, phone screens and 200% zoom, with high-contrast text, and we aim for WCAG 2.2 AA. If anything gets in your way, <a href="https://thepowerofdocumentation.org/#contact">tell us</a> and we'll fix it.</p>
+  </div>
+</footer>
+<div class="sticky" role="region" aria-label="Try the demo">
+  <div class="wrap">
+    <p>Try OpenEvsys 2026 with the shared demo account.</p>
+    <div class="links"><a class="btn" href="https://openevsys-2026.nonprofitbuilder-org.workers.dev/login">Open the demo</a><a class="btn ghost" href="/#demo">Sign-in details</a></div>
+  </div>
+</div>
+<script src="/site.js?v=1" defer></script>
+</body>
+</html>

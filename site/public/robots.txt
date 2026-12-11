@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://openevsys2026.thepowerofdocumentation.org/sitemap.xml

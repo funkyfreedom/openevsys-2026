@@ -19,6 +19,9 @@ export function col(e: Entity, name: string): string {
 }
 
 export const isAdmin = (u: User) => u.role === 'admin';
+/** The public demo account: read-only, and its password and sign-in settings cannot be changed. */
+export const DEMO_USER = 'demo';
+export const isDemo = (u: User | null) => u?.username === DEMO_USER;
 export const canEdit = (u: User) => u.role === 'admin' || u.role === 'editor';
 
 /**

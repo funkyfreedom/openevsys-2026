@@ -1,10 +1,17 @@
 import { back, ctx, newApp } from '../app';
 import { hashPassword, newTotpSecret, passwordProblem, verifyPassword, verifyTotp } from '../auth';
-import { audit } from '../db';
+import { audit, isDemo } from '../db';
 import { Csrf } from '../ui';
 import { page } from './common';
 
 export const account = newApp();
+
+// The public demo account is shared, so nobody may change its password or sign-in settings.
+account.use('*', async (c, next) => {
+  if (c.req.method === 'POST' && isDemo(c.get('user')) && c.req.path !== '/account/lang')
+    return page(c, 'Demo account', <section class="card narrow"><h1>This is the shared demo account</h1><p>Its password and sign-in settings stay as they are, so everyone can use it.</p><p><a href="/account">Back</a></p></section>, 403);
+  await next();
+});
 
 account.get('/', async (c) => {
   const u = c.get('user')!;

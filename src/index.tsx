@@ -1,7 +1,7 @@
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
 import { AppEnv, C, ctx, ip, newApp } from './app';
 import { hashPassword, passwordProblem, randomToken, sha256, verifyPassword, verifyTotp } from './auth';
-import { audit, Env, User } from './db';
+import { audit, DEMO_USER, Env, User } from './db';
 import { Csrf, Layout } from './ui';
 import { events } from './routes/events';
 import { persons } from './routes/persons';
@@ -125,7 +125,8 @@ app.post('/login', async (c) => {
   const f = await c.req.formData();
   const username = String(f.get('username') ?? '').trim().toLowerCase().slice(0, 60);
   const password = String(f.get('password') ?? '');
-  const keys = [`u:${username}`, `ip:${ip(c)}`];
+  // The demo password is public, so failed tries on it are limited per address only: nobody can lock it for others.
+  const keys = username === DEMO_USER ? [`ip:${ip(c)}`] : [`u:${username}`, `ip:${ip(c)}`];
   const generic = 'Wrong username or password.';
   if (await tooManyAttempts(c.env, keys)) return c.html(<LoginPage c={c} error="Too many attempts. Wait 15 minutes and try again." />, 429);
   const u = await c.env.DB.prepare('SELECT * FROM users WHERE username = ?').bind(username).first<any>();

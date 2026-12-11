@@ -217,3 +217,4 @@ fieldset.field legend { font-weight: 600; margin-bottom: .3rem; }
 label.check { display: block; font-weight: normal; margin: .15rem 0; }
 @media (max-width: 700px) { .toc ol { columns: 1; } .matrix tbody th { min-width: 8rem; } }
 @media print { .charts { display: block; } .chart { break-inside: avoid; } }
+.demo { background: #e9eef4; border: 1px solid #c9d4e2; border-radius: var(--radius); padding: .6rem .9rem; margin: 0 0 1rem; font-size: .95rem; }
