@@ -33,8 +33,8 @@ def page(path, title, desc, body, ld):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
-<meta property="og:image" content="{D}/og.jpg">
-<meta property="og:image:secure_url" content="{D}/og.jpg">
+<meta property="og:image" content="{D}/og.jpg?v=2">
+<meta property="og:image:secure_url" content="{D}/og.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,14 +42,14 @@ def page(path, title, desc, body, ld):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
-<meta name="twitter:image" content="{D}/og.jpg">
+<meta name="twitter:image" content="{D}/og.jpg?v=2">
 <meta name="twitter:image:alt" content="OpenEvsys 2026, rebuilt safe">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1d2433">
-<link rel="stylesheet" href="/site.css?v=1">
+<link rel="stylesheet" href="/site.css?v=2">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -67,6 +67,7 @@ def page(path, title, desc, body, ld):
 <footer class="foot">
   <div class="wrap">
     <p>OpenEvsys 2026 was produced by Daniel D'Esposito as part of <a href="{POD}/">The Power of Documentation</a>, made with Claude. OpenEvsys was first released by HURIDOCS in 2009 under the AGPL, and the rebuild keeps that licence. Code: <a href="{REPO}">github.com/funkyfreedom/openevsys-2026</a>.</p>
+    <p>The elephant is the original OpenEvsys logo, drawn by Respere Lanka in Colombo, the team that built the first OpenEvsys with HURIDOCS. The elephant is a symbol of Sri Lanka. <a href="/rebuild/#credits">Credits</a>.</p>
     <p>The test cases come from the findings of the Aceh Truth and Reconciliation Commission, as summarised in <a href="{GUIDE}">Peulara Damèe: A Plain Guide</a>. The report and its testimonies belong to the Commission and the people who gave them.</p>
     <p><strong>Accessibility.</strong> We built this site to work with a keyboard, screen readers, phone screens and 200% zoom, with high-contrast text, and we aim for WCAG 2.2 AA. If anything gets in your way, <a href="{POD}/#contact">tell us</a> and we'll fix it.</p>
   </div>
@@ -301,6 +302,14 @@ rebuild = f"""
     <p>The app is written in TypeScript and runs on Cloudflare Workers. Records live in a SQLite database (Cloudflare D1), documents in Cloudflare R2, both set to stay in the EU. The database creates itself and loads the thesauri the first time the app starts.</p>
     <p>The code is open under the AGPL, like the original: <a href="{REPO}">github.com/funkyfreedom/openevsys-2026</a>.</p>
     <p>We built it with Claude, in conversation with Daniel D'Esposito, who worked on the original OpenEvsys. It started as a private project to revisit old work, and to make sure that anyone who still wants OpenEvsys has a safe version to use.</p>
+  </div>
+</section>
+<section id="credits">
+  <div class="wrap narrow">
+    <h2>Credits</h2>
+    <p><img src="/elephant.svg" width="42" height="68" alt="The OpenEvsys elephant" class="credit-mark">The first OpenEvsys was built for HURIDOCS by <strong>Respere Lanka</strong>, a software company in Colombo, Sri Lanka. Their developers' names are still in the original code: J P Fonseka, Nilushan Silva, Kethees S and Mahesh K K S.</p>
+    <p>Respere also drew the logo: an elephant, a symbol of Sri Lanka. We've brought it back for the rebuild, redrawn from the original file so it stays sharp at every size.</p>
+    <p class="muted">Respere's website, respere.com, is no longer theirs (the address is now for sale), so we can't link to them. If you know where the Respere team is today, <a href="https://thepowerofdocumentation.org/#contact">tell us</a> and we'll add the link.</p>
   </div>
 </section>
 """

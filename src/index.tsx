@@ -252,6 +252,7 @@ app.get('/about', (c) => c.html(
       <h1>About OpenEvsys 2026</h1>
       <p>OpenEvsys (Open Events System) was a free, open-source database for documenting human rights violations, built by HURIDOCS on the Events methodology: who did what to whom. It was released in 2009 and retired by HURIDOCS in 2020.</p>
       <p>OpenEvsys 2026 is an independent rebuild. It keeps the Events data model and the HURIDOCS micro-thesauri, and replaces the old code with a modern, safer application. It is not maintained or endorsed by HURIDOCS.</p>
+      <p>The first OpenEvsys was built for HURIDOCS by Respere Lanka, a software company in Colombo, Sri Lanka. Respere also drew the logo, the elephant, a symbol of Sri Lanka, which this rebuild has brought back.</p>
       <p>For a mature, actively maintained documentation tool, look at <a href="https://uwazi.io" rel="noopener">Uwazi</a> by HURIDOCS.</p>
     </article>
   </Layout>,
