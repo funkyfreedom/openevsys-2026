@@ -68,7 +68,7 @@
     <p>On 11 December 2026 we ran the new code through Aikido, an automated security scanner. It flagged 3 issues.</p>
     <p>We fixed 1: a helper that sends people back to a page after saving now only accepts addresses on the site itself. We reviewed the other 2 and recorded why they can't be exploited. One is in an offline script that builds the test data and never runs in the app. The other is in the database helpers, which only accept table and column names from the data model. Aikido scans again every time the code changes.</p>
     <h3>Automated tests</h3>
-    <p>More than 50 automated browser tests run against the app: sign-in and two-step sign-in, wrong passwords, roles and permissions, confidential records, forged requests, exports, and the Findings page's rules for confidential cases.</p>
+    <p>61 automated browser tests run against the app: sign-in and two-step sign-in, wrong passwords, roles and permissions, confidential records, forged requests, exports, and the Findings page's rules for confidential cases.</p>
     <h3>What hasn't been done</h3>
     <p>No independent security firm has reviewed the rebuild. If you plan to use it for real cases, have it reviewed first, and switch on the extra sign-in gate described on the <a href="/why-cloudflare/">Cloudflare page</a>.</p>
   </div>

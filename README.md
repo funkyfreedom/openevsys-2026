@@ -31,6 +31,21 @@ It replaces all of the old code. Nothing from the old PHP application runs here.
 | Two-step sign-in that could be skipped                                                        | Two-step sign-in (any authenticator app) is enforced before any record can be opened                           |
 | 30 separate tables for multi-value fields                                                     | One table, generated from the old data dictionary                                                              |
 
+## Built with
+
+| Part                           | What we used                                                                                                                            | In place of            |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| Language                       | [TypeScript](https://www.typescriptlang.org/)                                                                                           | PHP 5                  |
+| Web framework                  | [Hono](https://hono.dev/), pages written in JSX and built on the server                                                                 | PHP page scripts       |
+| Hosting                        | [Cloudflare Workers](https://developers.cloudflare.com/workers/)                                                                        | A server you maintain  |
+| Database                       | [Cloudflare D1](https://developers.cloudflare.com/d1/) (SQLite), EU jurisdiction                                                        | MySQL                  |
+| Documents                      | [Cloudflare R2](https://developers.cloudflare.com/r2/), private, EU jurisdiction                                                        | A folder on the server |
+| Passwords and two-step sign-in | PBKDF2-SHA256 and TOTP, from the platform's Web Crypto                                                                                  | SHA-1 or MD5           |
+| Publishing                     | GitHub, with Cloudflare Workers Builds on every push                                                                                    | Copying files by hand  |
+| Checks                         | [Playwright](https://playwright.dev/) browser tests, [Prettier](https://prettier.io/), [Aikido](https://www.aikido.dev/) security scans | None                   |
+
+There's no front-end framework: the browser gets finished pages and one small script. The code that depends on Cloudflare is the database and file storage; moving to another host means replacing those two.
+
 ## Install on Cloudflare
 
 You need a Cloudflare account (the free plan is enough to try it) and Node.js 20 or newer.

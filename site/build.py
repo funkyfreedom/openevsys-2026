@@ -253,7 +253,7 @@ security = f"""
     <p>On 11 December 2026 we ran the new code through Aikido, an automated security scanner. It flagged 3 issues.</p>
     <p>We fixed 1: a helper that sends people back to a page after saving now only accepts addresses on the site itself. We reviewed the other 2 and recorded why they can't be exploited. One is in an offline script that builds the test data and never runs in the app. The other is in the database helpers, which only accept table and column names from the data model. Aikido scans again every time the code changes.</p>
     <h3>Automated tests</h3>
-    <p>More than 50 automated browser tests run against the app: sign-in and two-step sign-in, wrong passwords, roles and permissions, confidential records, forged requests, exports, and the Findings page's rules for confidential cases.</p>
+    <p>61 automated browser tests run against the app: sign-in and two-step sign-in, wrong passwords, roles and permissions, confidential records, forged requests, exports, and the Findings page's rules for confidential cases.</p>
     <h3>What hasn't been done</h3>
     <p>No independent security firm has reviewed the rebuild. If you plan to use it for real cases, have it reviewed first, and switch on the extra sign-in gate described on the <a href="/why-cloudflare/">Cloudflare page</a>.</p>
   </div>
@@ -299,7 +299,19 @@ rebuild = f"""
     <h2>Bringing old data across</h2>
     <p>An importer reads a database dump from an old OpenEvsys installation and turns it into data for the new one, with a report of what came across. Imported documents are marked confidential until someone reviews them.</p>
     <h2>How it's built</h2>
-    <p>The app is written in TypeScript and runs on Cloudflare Workers. Records live in a SQLite database (Cloudflare D1), documents in Cloudflare R2, both set to stay in the EU. The database creates itself and loads the thesauri the first time the app starts.</p>
+    <p>The original ran on PHP and MySQL on a server you looked after yourself. The rebuild uses current tools, with nothing to install or patch on a server.</p>
+    <ul class="built">
+      <li><strong>TypeScript</strong> in place of PHP. It's JavaScript with types: the code says what shape each piece of data has (a person, an event, a date), and mistakes are caught before the code runs.</li>
+      <li><strong>Hono</strong>, a small web framework that sends each request to the right piece of code.</li>
+      <li><strong>Pages built on the server</strong>, written in JSX. The browser gets finished pages and one small script, so it loads fast on a weak connection. Everything printed on a page is escaped, so text typed into a record can't run as code.</li>
+      <li><strong>Cloudflare Workers</strong> to run it: no server to maintain, and it starts in milliseconds close to whoever opens it.</li>
+      <li><strong>Cloudflare D1</strong> in place of MySQL: a SQLite database, run and backed up by Cloudflare, kept in the EU. The database creates itself and loads the thesauri the first time the app starts.</li>
+      <li><strong>Cloudflare R2</strong> for uploaded documents: private storage in the EU, never reachable at a public address.</li>
+      <li><strong>Standard security building blocks</strong>: passwords stored with PBKDF2, two-step sign-in with the codes any authenticator app gives (TOTP), and no outside sign-in service.</li>
+      <li><strong>GitHub</strong> for the code. Every change is built and published by Cloudflare automatically.</li>
+      <li><strong>Checks on every change</strong>: Playwright drives a real browser through 61 tests, Prettier keeps the code tidy, and Aikido scans for security problems.</li>
+    </ul>
+    <p>The one trade-off: it's tied to Cloudflare. Moving it elsewhere means swapping the database and file storage for other equivalents. The rest of the code stays as it is.</p>
     <p>The code is open under the AGPL, like the original: <a href="{REPO}">github.com/funkyfreedom/openevsys-2026</a>.</p>
     <p>We built it with Claude, in conversation with Daniel D'Esposito, who worked on the original OpenEvsys. It started as a private project to revisit old work, and to make sure that anyone who still wants OpenEvsys has a safe version to use.</p>
   </div>
